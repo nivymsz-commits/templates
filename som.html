@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Música do turno</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+#b{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;padding:0;border:1px solid #fff5;border-radius:50%;background:#0007;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .18s}
+#b:hover,#b:focus-visible{background:#000b;outline:0}
+#b:focus-visible{border-color:#fff}
+svg{width:42%;height:42%;fill:currentColor;display:none}
+.parado .pl,.toca .pa,.erro .er{display:block}
+.carrega #b::after{content:"";width:40%;height:40%;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:g .8s linear infinite}
+.toca #b{border-color:#fff;animation:p 1.6s ease-in-out infinite}
+@keyframes g{to{transform:rotate(1turn)}}
+@keyframes p{50%{border-color:#fff4}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:4s!important}}
+#y{position:absolute;left:0;top:0;width:200px;height:200px;border:0;opacity:0;pointer-events:none;z-index:-1}
+</style></head>
+<body class="parado"><div id="c"></div>
+<button id="b" type="button"><svg class="pl" viewBox="0 0 10 12" aria-hidden="true"><path d="M1.5 0.6v10.8L10 6z"/></svg><svg class="pa" viewBox="0 0 10 12" aria-hidden="true"><path d="M1 1h3v10H1zM6 1h3v10H6z"/></svg><svg class="er" viewBox="0 0 12 12" aria-hidden="true"><path d="M5 1h2v6H5zM5 9h2v2H5z"/></svg></button>
+<script>
+/* musica do turno: so o botao de tocar e pausar. ?v=codigo do YouTube ou ?a=link de audio; vol=0-100; r=1 repete; t=segundo inicial; n=nome */
+var q=new URLSearchParams(location.search),v=(q.get('v')||'').replace(/[^\w-]/g,'').slice(0,20),a=/^https:\/\//.test(q.get('a')||'')?q.get('a'):'',vol=Math.min(100,Math.max(0,q.has('vol')?+q.get('vol')||0:60)),rep=q.get('r')==='1',t=Math.max(0,parseInt(q.get('t'),10)||0),nome=(q.get('n')||'').slice(0,80);
+var b=document.getElementById('b'),f=null,au=null,est='parado',quer=false,ouve,YT='https://www.youtube-nocookie.com',eu=Math.random(),canal=window.BroadcastChannel?new BroadcastChannel('som-do-turno'):null;
+function poe(e,m){est=e;document.body.className=e;var r=e==='toca'?'Pausar':e==='erro'?m||'Esta música não pode tocar aqui':e==='carrega'?'Carregando':'Tocar';b.title=r+(nome&&e!=='erro'?': '+nome:'');b.setAttribute('aria-label',b.title);
+ if(e==='erro'||e==='toca')try{window.top.postMessage({som:e,m:m||''},location.origin)}catch(x){}}
+function manda(fn,ar){if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:ar||[],id:1,channel:'widget'}),YT)}
+function toca(){quer=true;if(canal)canal.postMessage(eu);
+ if(a){if(!au){au=new Audio(a);au.loop=rep;au.volume=vol/100;if(t)au.currentTime=t;au.onplaying=function(){poe('toca')};au.onpause=au.onended=function(){poe('parado')};au.onerror=function(){poe('erro','O link do áudio não abriu')}}poe('carrega');au.play().catch(function(e){poe(e.name==='NotAllowedError'?'parado':'erro','O link do áudio não abriu')});return}
+ if(!v){poe('erro','Sem música');return}
+ poe('carrega');if(f){manda('playVideo');return}
+ f=document.createElement('iframe');f.id='y';f.allow='autoplay; encrypted-media';f.tabIndex=-1;f.title='Áudio';f.setAttribute('aria-hidden','true');
+ f.src=YT+'/embed/'+v+'?autoplay=1&controls=0&disablekb=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(rep?'&loop=1&playlist='+v:'')+(t?'&start='+t:'');
+ f.onload=function(){clearInterval(ouve);var n=0;ouve=setInterval(function(){if(f.contentWindow)f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}',YT);if(++n>24)clearInterval(ouve)},250)};
+ document.getElementById('c').append(f)}
+function para(){quer=false;if(au)au.pause();else manda('pauseVideo');poe('parado')}
+b.onclick=function(){if(est==='toca'||est==='carrega')para();else toca()};
+if(canal)canal.onmessage=function(e){if(e.data!==eu&&(est==='toca'||est==='carrega'))para()};
+var pronto=false,seg=null;
+window.addEventListener('message',function(e){if(e.origin!==YT||!f||e.source!==f.contentWindow)return;var d;try{d=JSON.parse(e.data)}catch(x){return}
+ if(!pronto&&(d.event==='onReady'||d.event==='initialDelivery'||d.event==='infoDelivery')){pronto=true;clearInterval(ouve);manda('addEventListener',['onStateChange']);manda('addEventListener',['onError']);manda('setVolume',[vol]);manda('unMute');if(quer)manda('playVideo')}
+ var s=d.event==='onStateChange'?d.info:d.info&&d.info.playerState;
+ /* nem sempre o YouTube avisa que comecou: se o tempo anda, esta tocando */
+ var c=d.info&&d.info.currentTime;if(typeof c==='number'){if(seg!==null&&c>seg&&c-seg<3&&quer&&est!=='toca')poe('toca');seg=c}
+ if(d.event==='onError'){poe('erro',d.info===101||d.info===150?'O dono deste vídeo não deixa tocar fora do YouTube':'O YouTube não abriu esta música');return}
+ if(s===1){if(quer)poe('toca');else manda('pauseVideo')}else if(s===2||s===0&&!rep){if(est==='toca')poe('parado')}else if(s===0&&rep){manda('seekTo',[t,true]);manda('playVideo')}});
+if(v||a)poe('parado');else poe('erro','Sem música');
+</script></body></html>

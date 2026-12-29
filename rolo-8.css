@@ -1,0 +1,236 @@
+@import url(https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400;1,700);
+@import url(https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@400;700;800);
+
+/* ===== CORES E FONTES =====
+   Cada valor pode ser trocado no proprio post: --c-... (cores), --d-... (cores no tema escuro), --f-... (fontes)
+   --f-titulo nome no topo | --f-sub titulo da narracao | --f-quem nome na minificha | --f-secao Narracao e Consideracoes | --f-letra letra inicial | --f-selo etiqueta */
+.tf-base.rolo8{--papel:var(--c-papel,#fdfbfb);--folha:var(--c-folha,#fff);--tinta:var(--c-tinta,#231819);--cor:var(--c-cor,#88080c);--hp:var(--c-hp,#a3161a);--ck:var(--c-ck,#33507c);--st:var(--c-st,#a8641c);--display:var(--f-titulo,"Kaisei Tokumin"),serif;--texto:var(--f-texto,Alegreya),serif;--peso:var(--f-peso,800);--tam:var(--f-tam,1);--r:var(--canto,1);--kana:var(--etiqueta,none);--caixa:calc(14px*var(--r));--secao:var(--f-secao,var(--f-titulo,"Kaisei Tokumin")),serif;--quem:var(--f-quem,var(--f-titulo,"Kaisei Tokumin")),serif;--letra:var(--f-letra,var(--f-titulo,"Kaisei Tokumin")),serif;--selo:var(--f-selo,var(--f-titulo,"Kaisei Tokumin")),serif;--cab:var(--c-cor,#88080c);--cabt:var(--cab-t,#fff);--suave:color-mix(in srgb,var(--tinta) 68%,var(--papel));--linha:color-mix(in srgb,var(--cor) 20%,var(--folha));--vago:color-mix(in srgb,var(--cor) 9%,var(--folha))}
+.rolo8:is(.tema-escuro *,.r-noite):not(:has(>.r-modo[open])).tf-base,.rolo8:not(.tema-escuro *,.r-noite):has(>.r-modo[open]).tf-base{--cor:var(--d-cor,#e2555a);--papel:color-mix(in srgb,var(--cor) 5%,#120e0f);--folha:color-mix(in srgb,var(--cor) 9%,#161213);--tinta:color-mix(in srgb,var(--cor) 8%,#efe9e9);--hp:var(--d-hp,#d9484d);--ck:var(--d-ck,#7d9fd3);--st:var(--d-st,#d6964e)}
+
+/* ===== BASE ===== */
+.tf-base.rolo8{position:relative;container-type:inline-size;background:var(--papel)!important;color:var(--tinta);border-radius:calc(34px*var(--r));overflow:clip;font-variant-numeric:lining-nums;box-shadow:0 3px 18px #0003;padding-bottom:0}
+.tf-base.rolo8::before,.tf-base.rolo8::after{content:none!important;display:none!important}
+.rolo8 *{box-sizing:border-box}
+
+/* ===== CAMPOS DE IMAGEM ===== */
+.rolo8 .campo-capa,.rolo8 .campo-rodape,.rolo8 .campo-avatar{background-position:center;background-size:cover;background-repeat:no-repeat;border:0;box-shadow:none}
+/* capa no topo e rodape no fim, de ponta a ponta, sem moldura; a faixa cobre a borda de baixo da capa */
+.rolo8 .campo-capa{position:relative;aspect-ratio:1840/720;margin:0;background-image:var(--capa);background-position:center var(--capa-y,50%)}
+.rolo8 .campo-faixa{position:relative;height:38.7cqw;margin-top:calc((-27 + var(--faixa-y,0))*1cqw);background:var(--faixa) center/100% 100% no-repeat;pointer-events:none}
+.rolo8 .campo-rodape{aspect-ratio:1840/640;margin:0;background-image:var(--rodape);background-position:center bottom}
+.rolo8 .campo-avatar{background-image:var(--avatar);background-position:center top}
+/* fim da capa e comeco do rodape: reto ou esfumado */
+.rolo8 .campo-capa.r-esfuma{-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
+.rolo8 .campo-rodape.r-esfuma{-webkit-mask:linear-gradient(transparent,#000 24%);mask:linear-gradient(transparent,#000 24%)}
+.rolo8 .r-icone,.rolo8 .r-simbolo{margin:0 .2em!important;color:var(--cor);line-height:1!important}
+.rolo8 .r-icone{display:inline-block!important;height:calc(.86em*var(--icone-tam,1))!important;width:auto!important;max-width:3.4em!important;vertical-align:middle;position:relative;top:-.06em;object-fit:contain;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:0!important}
+.rolo8 .r-simbolo{display:inline-block;font-size:calc(.7em*var(--icone-tam,1));vertical-align:middle;position:relative;top:-.06em;font-style:normal}
+.rolo8 .r-espelho{transform:scaleX(-1)}
+.rolo8 .r-nome>.r-antes{margin-left:0!important}
+
+/* ===== MODO ESCURO SO DO TEMPLATE ===== */
+.rolo8 .r-modo{position:absolute!important;top:16px;right:16px;z-index:6}
+.rolo8 .r-modo summary i{width:38px;height:38px;font-size:16px;color:#fff;background:#0007;box-shadow:0 0 0 1px #fff5;transition:background .18s}
+.rolo8 .r-modo summary:hover i,.rolo8 .r-modo summary:focus-visible i,.rolo8 .r-modo[open] summary i{color:#fff;background:#000b}
+
+/* ===== TÍTULO ===== */
+.rolo8 .r-titulo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:24px;padding:0 46px 34px 52px;margin-top:-1.4cqw}
+.rolo8 .r-nome{display:block;font:var(--peso) clamp(34px,8.2cqw,66px)/1.06 var(--display)!important;color:var(--cor);text-wrap:balance;word-break:normal;overflow-wrap:normal}
+.rolo8 .r-nome,.rolo8 .r-sub{grid-column:1}
+.rolo8 .r-sub{display:block;margin-top:10px;font:var(--f-sub-estilo,italic) 400 21px/1.3 var(--f-sub,var(--f-texto,Alegreya)),serif!important;color:var(--suave)}
+.rolo8 .r-titulo::after{content:var(--kana);position:relative;grid-area:1/2/3/3;align-self:start;margin-top:-34px;writing-mode:vertical-rl;text-orientation:var(--etiqueta-letras,mixed);white-space:nowrap;padding:22px 11px;font:400 27px/1.1 var(--selo);letter-spacing:.14em;color:var(--papel);background:var(--cor);border-radius:999px;box-shadow:0 0 0 4px var(--papel)}
+
+/* ===== SEÇÕES DE TEXTO ===== */
+.rolo8 .r-parte{position:relative;display:block;margin:0 20px 46px;padding:0 26px}
+.rolo8 .r-rotulo{display:table;margin:0 0 18px!important;padding:11px 24px!important;font:400 18px/1.15 var(--secao)!important;letter-spacing:.04em;color:var(--papel);background:var(--cor);border-radius:calc(9px*var(--r))}
+.rolo8 .r-texto,.rolo8 .r-texto narrativa,.rolo8 .r-texto .tf-narrativa-block{display:block;margin:0!important;padding:0!important;font:400 calc(19px*var(--tam))/1.7 var(--texto)!important;font-variant-numeric:lining-nums!important;color:var(--tinta)!important;text-align:justify!important;overflow-wrap:break-word;min-width:0;background:none!important}
+.rolo8 .r-caixa:not(.r-semletra) narrativa::first-letter,.rolo8 .r-caixa:not(.r-semletra) .tf-narrativa-block::first-letter{float:left;font:400 76px/.86 var(--letra);padding:6px 12px 0 0;color:var(--cor)}
+.rolo8 .r-texto strong,.rolo8 .r-texto b{font:inherit!important;font-weight:700!important;color:var(--cor);font-variant-numeric:lining-nums!important}
+.rolo8 .r-texto i,.rolo8 .r-texto em{font:inherit!important;font-style:italic!important}
+.rolo8 .r-texto strong i,.rolo8 .r-texto i strong{font-weight:400!important;font-style:italic!important;color:var(--suave)}
+.rolo8 .r-texto a,.rolo8 .r-painel a{color:var(--cor)!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.rolo8 .r-notas .r-texto{font-size:calc(17px*var(--tam))!important}
+
+/* ===== CAIXA DA NARRACAO ===== */
+.rolo8 .r-caixa{margin:46px 20px 40px;padding:44px 42px 46px;border-radius:var(--caixa);background:var(--folha);box-shadow:0 1px 4px #0000001a,0 8px 26px #00000014}
+.rolo8 .r-caixa>.r-rotulo{position:absolute;left:22px;bottom:100%;margin:0!important;border-radius:calc(9px*var(--r)) calc(9px*var(--r)) 0 0}
+
+/* ===== MINIFICHA ===== */
+.rolo8 .r-ficha{position:relative;margin:0 20px 46px;border-radius:var(--caixa);background:var(--folha);font:400 16px/1.4 var(--texto)!important;font-variant-numeric:lining-nums!important;color:var(--tinta)}
+/* cabecalho: PNG do jogador a esquerda, simbolo da vila a direita, os dois misturados a cor */
+.rolo8 .r-cab{position:relative;overflow:hidden;display:grid;place-content:center;justify-items:center;gap:9px;padding:24px 250px calc(34px + var(--h,1)*46px);text-align:center;color:var(--cabt);background:var(--cab);border-bottom:5px solid color-mix(in srgb,var(--cab) 78%,#000);border-radius:var(--caixa) var(--caixa) 0 0}
+.rolo8 .r-cab-img{position:absolute;left:0;top:50%;width:calc(240px*var(--cab-tam,1));height:calc(190px*var(--cab-tam,1));transform:translate(-9%,-50%);background:var(--cab-img) left center/contain no-repeat;opacity:var(--cab-op,.45);pointer-events:none}
+.rolo8 .r-cab>.r-quem,.rolo8 .r-cab>.r-titulos{position:relative}
+.rolo8 .r-quem{font:var(--f-quem-peso,var(--peso)) 30px/1.08 var(--quem)!important;color:inherit;margin:0;text-wrap:balance}
+.rolo8 .r-titulos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;font-weight:700;font-size:15px;line-height:1.25;letter-spacing:.03em}
+.rolo8 .r-titulos b{padding:4px 14px;border-radius:calc(10px*var(--r));color:var(--cab);background:var(--cabt)}
+.rolo8 .r-corpo{display:grid;grid-template-columns:calc(clamp(170px,22cqw,250px)*var(--retrato,1)) minmax(0,1fr)}
+.rolo8 .campo-avatar{border-radius:0 0 0 var(--caixa)}
+.rolo8 .r-lado{min-width:0;padding:26px 32px 30px}
+.rolo8 .r-dados{display:flex;flex-wrap:wrap;gap:6px clamp(14px,3.4cqw,30px);margin:0 0 12px}
+.rolo8 .r-dados div{font-weight:700;font-size:17px;line-height:1.25}
+.rolo8 .r-dados span{display:block;font-weight:400;font-size:13px;color:var(--suave)}
+.rolo8 .r-vila{--k:2.1;--w:calc(var(--l)*var(--k)*1px);position:absolute;right:-22px;top:50%;transform:translateY(-50%);overflow:hidden;width:var(--w);height:calc(var(--a)*var(--k)*1px);opacity:.24;pointer-events:none}
+.rolo8 .r-vila::before{content:"";position:absolute;inset:0;background:var(--vila) center/auto 100% no-repeat}
+.rolo8 .r-vila.r-livre::before{background-size:contain;background-position:right center}
+.rolo8 .r-vila.r-tinta::before{transform:translateX(-100%);filter:drop-shadow(var(--w) 0 0 var(--cabt))}
+.rolo8 .r-vila:not(.r-tinta){opacity:.5}
+.rolo8 .r-elementos{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
+.rolo8 .r-elementos b{padding:3px 13px;border-radius:99px;font-weight:700;font-size:14px;line-height:1.35;color:var(--cor);background:var(--vago)}
+.rolo8 .r-vital{clear:both;--p:calc(var(--v)/var(--m)*100%);display:grid;white-space:nowrap;grid-template-columns:var(--rot,68px) minmax(0,1fr) var(--num,104px);gap:12px;align-items:center;margin-bottom:6px;font-size:15px;line-height:1.3;color:var(--suave)}
+.rolo8 .r-vital:last-child{margin-bottom:0}
+.rolo8 .r-vital::before{counter-reset:v var(--v) m var(--m);content:counter(v) " / " counter(m);order:2;text-align:right;font-weight:700;color:var(--tinta)}
+.rolo8 .r-vital::after{content:"";order:1;height:7px;border-radius:99px;background:linear-gradient(var(--c),var(--c)) 0/var(--p) 100% no-repeat var(--vago)}
+.rolo8 .r-v-hp{--v:var(--hp-atual);--m:var(--hp-max);--c:var(--hp)}
+.rolo8 .r-v-ck{--v:var(--ck-atual);--m:var(--ck-max);--c:var(--ck)}
+/* barras adicionadas pelo jogador */
+.rolo8 .r-v-x{--c:var(--cl)}
+.rolo8:is(.tema-escuro *,.r-noite):not(:has(>.r-modo[open])) .r-v-x,.rolo8:not(.tema-escuro *,.r-noite):has(>.r-modo[open]) .r-v-x{--c:var(--ce)}
+.rolo8 .r-v-st{--v:var(--sta-atual);--m:var(--sta-max);--c:var(--st)}
+.rolo8 .r-v-st::before{content:counter(v,decimal-leading-zero) " / " counter(m,decimal-leading-zero)}
+.rolo8 .r-meio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--linha)}
+/* databook em barras: deitadas (padrao) ou em pe (.r-empe) */
+.rolo8 .r-radar{display:grid;gap:7px;margin:4px 0}
+.rolo8 .r-radar span{--p:calc(var(--v)/var(--mx,5)*100%);display:grid;white-space:nowrap;grid-template-columns:36px minmax(0,1fr) 16px;gap:10px;align-items:center;font-size:13px;line-height:1;color:var(--suave)}
+.rolo8 .r-radar span::before{content:"";order:1;height:8px;background:linear-gradient(90deg,var(--cor) calc(var(--p) - 2px),color-mix(in srgb,var(--cor) 16%,var(--folha)) 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--mx,5) - 3px),transparent 0 calc(100%/var(--mx,5)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--mx,5) - 3px),transparent 0 calc(100%/var(--mx,5)))}
+.rolo8 .r-radar span::after{order:2;counter-reset:v var(--v);content:counter(v);font-weight:700;font-size:16px;text-align:right;color:var(--cor)}
+.rolo8 .r-radar.r-empe{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.rolo8 .r-empe span{grid-template-columns:minmax(0,1fr);gap:7px;justify-items:center}
+.rolo8 .r-empe span::after{order:-1;text-align:center}
+.rolo8 .r-empe span::before{order:0;width:14px;height:104px;background:linear-gradient(0deg,var(--cor) calc(var(--p) - 2px),color-mix(in srgb,var(--cor) 16%,var(--folha)) 0);-webkit-mask:repeating-linear-gradient(0deg,#000 0 calc(100%/var(--mx,5) - 3px),transparent 0 calc(100%/var(--mx,5)));mask:repeating-linear-gradient(0deg,#000 0 calc(100%/var(--mx,5) - 3px),transparent 0 calc(100%/var(--mx,5)))}
+.rolo8 .r-nin{--v:var(--nin)}
+.rolo8 .r-tai{--v:var(--tai)}
+.rolo8 .r-gen{--v:var(--gen)}
+.rolo8 .r-int{--v:var(--int)}
+.rolo8 .r-for{--v:var(--for)}
+.rolo8 .r-vel{--v:var(--vel)}
+.rolo8 .r-sta{--v:var(--sta)}
+.rolo8 .r-sel{--v:var(--sel)}
+.rolo8 .r-estado{display:flex;flex-direction:column;gap:13px}
+.rolo8 .r-anel{display:flex;align-items:center;gap:12px;font-weight:700;line-height:1.25}
+.rolo8 .r-anel::before{content:"";flex:none;width:36px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--cor) calc(var(--v)/var(--m)*360deg),var(--vago) 0);-webkit-mask:radial-gradient(closest-side,transparent 72%,#000 75%);mask:radial-gradient(closest-side,transparent 72%,#000 75%)}
+.rolo8 .r-anel span{color:var(--suave);font-weight:400;display:block}
+.rolo8 .r-anel span::after{counter-reset:v var(--v) m var(--m);content:counter(v,decimal-leading-zero) " / " counter(m)}
+/* ===== CONTADORES DE TURNO ===== */
+.rolo8 .r-turnos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px 30px;margin-top:20px;padding-top:18px;border-top:1px solid var(--linha)}
+.rolo8 .r-turno{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;align-content:start;line-height:1.35}
+.rolo8 .r-turno::before{counter-reset:v var(--v) m var(--m);content:counter(v) " / " counter(m);order:2;font-weight:700;color:var(--cor)}
+.rolo8 .r-turno b{order:1;font-weight:700}
+.rolo8 .r-turno span{order:4;grid-column:1/-1;margin-top:3px;font-size:14px;color:var(--suave)}
+.rolo8 .r-turno::after{content:"";order:3;grid-column:1/-1;height:6px;margin-top:5px;background:linear-gradient(90deg,var(--cor) calc(var(--v)/var(--m)*100%),color-mix(in srgb,var(--cor) 20%,var(--folha)) 0);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--m) - 3px),transparent 0 calc(100%/var(--m)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--m) - 3px),transparent 0 calc(100%/var(--m)))}
+/* formas das marcas, escolhidas em cada contador */
+.rolo8 .r-forma::after{--g:calc(100%/var(--m));justify-self:start;width:min(100%,calc(var(--m)*27px));height:22px;-webkit-mask:var(--fm) 0 50%/var(--g) 100% repeat-x;mask:var(--fm) 0 50%/var(--g) 100% repeat-x}
+.rolo8 .r-m-circulo{--fm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20z'/%3E%3C/svg%3E")}
+.rolo8 .r-m-losango{--fm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 24'%3E%3Cpath d='M12 1l9 11-9 11-9-11z'/%3E%3C/svg%3E")}
+.rolo8 .r-m-chama{--fm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 24'%3E%3Cpath d='M13 1c1 5 7 7 7 13a8 8 0 0 1-16 0c0-3 1.500-5 3.500-7 0 2 .7 3 2 4 0-4 .5-7 3.500-10z'/%3E%3C/svg%3E")}
+.rolo8 .r-m-flor{--fm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 24'%3E%3Cpath d='M12 9.500C9 7 8.500 3.500 12 1c3.500 2.500 3 6 0 8.500zM14.400 11.200c1.500-3.600 4.700-5 8.100-2.400-1.300 4.100-4.600 4.800-8.100 2.400zM13.500 14c3.900.3 6.200 2.900 4.800 7-4.300.1-6-2.900-4.800-7zM10.500 14c1.200 4.100-.5 7.100-4.800 7-1.400-4.100.9-6.700 4.800-7zM9.600 11.200c-3.500 2.400-6.800 1.700-8.100-2.400C4.900 6.200 8.100 7.600 9.600 11.200zM12 10a2 2 0 1 0 0 4a2 2 0 1 0 0-4z'/%3E%3C/svg%3E")}
+.rolo8 .r-m-shuriken{--fm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 24'%3E%3Cpath d='M12 0l2.600 9.400L24 12l-9.400 2.600L12 24l-2.600-9.400L0 12l9.400-2.600z'/%3E%3C/svg%3E")}
+.rolo8 .r-marcas{order:3;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 7px;margin-top:3px;font-size:20px;line-height:1.2;color:color-mix(in srgb,var(--cor) 26%,var(--folha))}
+.rolo8 .r-marcas i{font-size:1em}
+.rolo8 .r-marcas i:not(.fas){font-style:normal}
+.rolo8 .r-marcas .r-on{color:var(--cor)}
+.rolo8 .r-turno:has(.r-marcas)::after{display:none}
+.rolo8 .r-liso::after{-webkit-mask:none!important;mask:none!important}
+.rolo8 .r-parado{opacity:.78}
+
+/* ===== ICONES DA MINIFICHA ===== */
+.rolo8 details{position:relative;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.rolo8 summary{position:relative;list-style:none;cursor:pointer;display:block;margin:0!important;padding:0!important;background:none!important;border:0!important;outline:0;text-align:center}
+.rolo8 summary::-webkit-details-marker{display:none}
+.rolo8 summary::before,.rolo8 summary::after{content:none!important}
+.rolo8 summary i{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:16px;line-height:1;transition:background .18s,color .18s}
+.rolo8 .r-abas{display:grid;grid-template-columns:minmax(0,1fr)}
+.rolo8 .r-abas details{position:static;grid-area:1/1;align-self:start;min-width:0}
+/* fileira no centro do cabecalho; o PNG fica a esquerda e o simbolo da vila a direita, sem encostar */
+.rolo8 .r-abas summary{position:absolute;z-index:2;width:38px;margin-top:calc((var(--l,0) - var(--h,1))*46px - 20px)!important;left:calc(50% - 19px + var(--c,0)*46px)}
+.rolo8 .r-abas summary i{width:38px;height:38px;color:var(--cabt);background:color-mix(in srgb,var(--cabt) 22%,transparent)}
+.rolo8 .r-abas summary:hover i,.rolo8 .r-abas summary:focus-visible i,.rolo8 .r-abas details[open] summary i{color:var(--cab);background:var(--cabt)}
+.rolo8 .r-abas summary span{position:absolute;z-index:3;top:calc(100% + 9px + (var(--h,1) - 1 - var(--l,0))*46px);left:50%;transform:translateX(-50%);padding:5px 13px;border-radius:99px;white-space:nowrap;font:700 14px/1.3 var(--texto);color:var(--papel);background:var(--tinta);opacity:0;pointer-events:none;transition:opacity .18s}
+.rolo8 .r-abas summary:hover span,.rolo8 .r-abas summary:focus-visible span,.rolo8 .r-abas details[open] summary span{opacity:1}
+.rolo8 .r-abas:has(summary:hover) details[open] summary:not(:hover) span{opacity:0}
+/* cada topico na sua caixinha: mesma largura sempre e mesma altura em cada fileira, na ordem do criador */
+.rolo8 .r-painel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(230px,(100% - (var(--q,3) - 1)*14px)/var(--q,3) - .5px)),1fr));gap:14px;align-items:stretch;padding:46px 20px 22px;border-bottom:1px solid var(--linha);font:400 16px/1.55 var(--texto)!important;text-align:left;font-variant-numeric:lining-nums!important;overflow-wrap:break-word}
+.rolo8 .r-painel>div{box-sizing:border-box;min-width:0;margin:0;padding:13px 16px 15px;border-radius:calc(10px*var(--r));background:color-mix(in srgb,var(--cor) 4%,var(--folha));border:1px solid color-mix(in srgb,var(--cor) 14%,var(--folha))}
+.rolo8 .r-painel h3{margin:0 0 10px!important;padding:0 0 8px!important;border:0!important;border-bottom:1px solid var(--linha)!important;background:none!important;font:700 17px/1.3 var(--texto)!important;color:var(--cor)!important;text-align:left!important;text-transform:none!important;letter-spacing:0!important}
+.rolo8 .r-painel strong{font-weight:700}
+.rolo8 .r-itens{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ===== QUEBRAS DE LINHA (o codigo pode ser colado organizado) ===== */
+.rolo8 br{display:none}
+.rolo8 .r-texto br,.rolo8 .r-painel>div>br{display:inline}
+.rolo8 .r-itens br{display:none}
+
+/* ===== SEPARADOR ENTRE AS CAIXAS ===== */
+.rolo8 .r-sep{display:flex;align-items:center;gap:18px;margin:-10px 60px 34px;color:var(--sep-cor,var(--cor));font-size:calc(24px*var(--sep-tam,1));line-height:1}
+.rolo8 .r-sep::before,.rolo8 .r-sep::after{content:"";flex:1;height:2px;border-radius:9px;background:linear-gradient(90deg,transparent,currentColor)}
+.rolo8 .r-sep::after{transform:scaleX(-1)}
+.rolo8 .r-sep:empty{gap:0}
+.rolo8 .r-sep i{font-style:normal;font-size:1em}
+.rolo8 .r-sep-img{height:calc(64px*var(--sep-tam,1));margin-inline:20px;background:var(--sep) center/contain no-repeat}
+.rolo8 .r-sep-img::before,.rolo8 .r-sep-img::after{display:none}
+.rolo8 .r-sep+.r-caixa{margin-top:70px}
+
+/* ===== POST ESTREITO / CELULAR ===== */
+@container (max-width:1000px){
+.rolo8 .r-cab{padding:22px 24px calc(32px + var(--h,1)*46px)}
+.rolo8 .r-cab-img{top:0;width:calc(150px*var(--cab-tam,1));height:calc(118px*var(--cab-tam,1));transform:translate(-9%,-14%)}
+.rolo8 .r-vila{--k:1.1;top:12px;right:14px;transform:none}
+.rolo8 .r-lado{padding:22px 24px 26px}
+}
+@container (max-width:480px){
+.rolo8 .r-texto,.rolo8 .r-painel{hyphens:auto;hyphenate-limit-chars:9 4 4}
+.rolo8 .r-modo{top:9px;right:9px}
+.rolo8 .r-modo summary i{width:32px;height:32px;font-size:14px}
+.rolo8 .r-ficha{margin:0 10px 36px}
+.rolo8 .r-abas summary{width:34px;margin-top:calc((var(--lm,0) - var(--hm,1))*42px - 17px)!important;left:calc(50% - 17px + var(--cm,0)*min(42px,(100cqw - 48px)/7))}
+.rolo8 .r-abas summary i{width:34px}
+.rolo8 .r-abas summary span{top:calc(100% + 8px + (var(--hm,1) - 1 - var(--lm,0))*42px);transform:translateX(calc(-50% - var(--cm,0)*18px))}
+.rolo8 .r-abas summary i{height:34px;font-size:14px}
+.rolo8 .r-cab{padding:18px 16px calc(26px + var(--hm,1)*42px)}
+.rolo8 .r-cab-img{width:calc(104px*var(--cab-tam,1));height:calc(82px*var(--cab-tam,1))}
+.rolo8 .r-quem{font-size:25px!important}
+.rolo8 .r-vila{--k:.68;top:10px;right:10px}
+.rolo8 .r-corpo{grid-template-columns:minmax(0,1fr)}
+.rolo8 .campo-avatar{border-radius:0;height:calc(74cqw*var(--retrato,1));background-position:center 12%}
+.rolo8 .r-lado{padding:20px 18px 24px}
+.rolo8 .r-abas .r-painel{padding:44px 14px 18px}
+.rolo8 .r-meio{grid-template-columns:minmax(0,1fr);gap:16px}
+.rolo8 .r-estado{display:grid;grid-template-columns:1fr 1fr}
+.rolo8 .r-vital{grid-template-columns:var(--rot,62px) minmax(0,1fr) var(--num,96px);gap:9px;font-size:14px}
+.rolo8 .r-titulo{padding:0 20px 28px 22px;column-gap:12px}
+.rolo8 .r-titulo::after{margin-top:-20px;font-size:20px;padding:16px 8px}
+.rolo8 .r-sub{font-size:18px!important}
+.rolo8 .r-parte{margin:0 10px 36px;padding:0 12px}
+.rolo8 .r-caixa{margin:40px 10px 32px;padding:30px 20px 34px}
+.rolo8 .r-caixa>.r-rotulo{left:14px}
+.rolo8 .r-rotulo{padding:9px 18px!important;font-size:16px!important}
+.rolo8 .r-sep{margin:-6px 26px 26px}
+.rolo8 .r-texto,.rolo8 .r-texto narrativa,.rolo8 .r-texto .tf-narrativa-block{font-size:calc(18px*var(--tam))!important}
+.rolo8 .r-caixa:not(.r-semletra) narrativa::first-letter,.rolo8 .r-caixa:not(.r-semletra) .tf-narrativa-block::first-letter{font-size:64px}
+}
+
+/* ===== CAIXA DO RESUMO (spoiler do forum) ===== */
+:is(.rolo8,#_r #_r) dl.codebox{display:block!important;margin:18px 0 0!important;padding:0!important;border:1px solid var(--linha)!important;border-radius:var(--caixa)!important;background:var(--folha)!important;box-shadow:none!important;overflow:hidden!important}
+:is(.rolo8,#_r #_r) dl.codebox dt{margin:0!important;padding:10px 18px!important;border:0!important;background:var(--vago)!important;font:700 16px/1.4 var(--texto)!important;text-transform:none!important;letter-spacing:0!important;color:var(--cor)!important}
+:is(.rolo8,#_r #_r) dl.codebox dd{margin:0!important;padding:0 18px!important;border:0!important;background:none!important;font:inherit!important;color:var(--tinta)!important}
+/* fechado: so o titulo, sem faixa vazia; abre no clique */
+:is(.rolo8,#_r #_r) dl.codebox dd>div[hidden]{display:none!important}
+:is(.rolo8,#_r #_r) dl.codebox.spoiler dt{display:flex!important;justify-content:space-between;cursor:pointer}
+:is(.rolo8,#_r #_r) dl.codebox.spoiler dt::after{content:"▾"!important;display:block!important;position:static!important;color:inherit!important;background:none!important;transition:transform .18s}
+:is(.rolo8,#_r #_r) dl.codebox.spoiler:not(:has(dd>div[hidden])) dt::after{transform:rotate(180deg)}
+:is(.rolo8,#_r #_r) dl.codebox .spoiler_content{border:0!important;background:none!important;color:var(--tinta)!important}
+/* citacao do forum nas cores do template, clara ou escura */
+:is(.rolo8,#_r #_r) blockquote{border:1px solid var(--linha)!important;border-left:4px solid var(--cor)!important;border-radius:calc(8px*var(--r))!important;background:color-mix(in srgb,var(--cor) 4%,var(--folha))!important;color:var(--tinta)!important}
+:is(.rolo8,#_r #_r) blockquote>div{color:inherit!important}
+:is(.rolo8,#_r #_r) dl.codebox dd>div:not([hidden]){margin:0!important;padding:12px 0!important;border:0!important;background:none!important;color:var(--tinta)!important}
+
+/* ===== TECNICAS DENTRO DOS JUTSUS ===== */
+.rolo8 .r-jutsu{flex:1 0 100%;display:grid;gap:3px;margin:6px 0;text-align:left}
+.rolo8 .r-jutsu.r-fig{grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.rolo8 .r-jutsu b{color:var(--cor)}
+.rolo8 .r-jutsu span br{display:inline}
+
+
+/* ===== SEM CAPA ===== */
+.rolo8 .r-titulo:first-child{margin-top:0;padding-top:42px}
+.rolo8 .r-titulo:first-child::after{margin-top:0}

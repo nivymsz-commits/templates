@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Site encerrado</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 22px;background:#000;color:#f1f1f1;font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;display:grid;gap:18px}
+h1{margin:0;font:600 clamp(32px,7vw,46px)/1.15 Georgia,"Times New Roman",serif;text-wrap:balance}
+p{margin:0;color:#d6d6d6}
+section{display:grid;gap:14px;margin-top:10px;padding-top:24px;border-top:1px solid #3a3a3a}
+section[hidden]{display:none}
+div{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:600;min-height:46px;padding:10px 18px;border-radius:8px;border:1px solid #6a6a6a;background:none;color:#fff;cursor:pointer}
+button.f{background:#c20e1a;border-color:#c20e1a}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#m{min-height:1.6em;color:#f1f1f1}
+</style>
+</head>
+<body>
+<main>
+<h1>Este site foi encerrado.</h1>
+<p>Os turnos que você já postou no fórum continuam como estão. Não é mais possível criar, editar nem entrar.</p>
+<section id="s" hidden>
+<p>Este navegador ainda guarda rascunhos ou templates seus. Eles nunca saíram do seu aparelho: baixe uma cópia, se quiser, e depois apague.</p>
+<div><button id="b" class="f" type="button">Baixar uma cópia</button><button id="a" type="button">Apagar deste navegador</button></div>
+</section>
+<p id="m" role="status"></p>
+</main>
+<script>
+(function(){
+var s=document.getElementById('s'),m=document.getElementById('m'),a=document.getElementById('a'),ok=false;
+try{indexedDB.deleteDatabase('firebaseLocalStorageDb')}catch(e){}
+function meus(){try{return Object.keys(localStorage).filter(function(k){return /^rolo-/.test(k)})}catch(e){return []}}
+function uteis(){return meus().filter(function(k){return /^rolo-(r|hist|modelos|atual|pausado|visita)/.test(k)})}
+s.hidden=!uteis().length;
+document.getElementById('b').onclick=function(){var o={};uteis().forEach(function(k){o[k]=localStorage[k]});var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));l.download='meus-rascunhos.json';l.click();m.textContent='Cópia baixada.'};
+a.onclick=function(){if(!ok){ok=true;a.textContent='Toque de novo para apagar de vez';return}meus().forEach(function(k){localStorage.removeItem(k)});s.hidden=true;m.textContent='Pronto. Este navegador não guarda mais nada do site.'};
+})();
+</script>
+</body>
+</html>
